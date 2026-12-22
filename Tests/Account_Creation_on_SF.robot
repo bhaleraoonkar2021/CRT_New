@@ -61,7 +61,7 @@ Account creation
     ${sic_code}=       Generate Random String      4                     987654321
     TypeText           SIC Code                    ${sic_code}
 
-    ${bal}=            Generate Random String      6                     0987651234
+    ${bal}=            Generate Random String      5                     0987651234
     TypeText           Balance                     ${bal}
 
     ClickCheckbox      Match Billing Address       On
@@ -102,3 +102,57 @@ Account creation
 
     ${description}=     FakerLibrary.Texts
     TypeText              Description          ${description} 
+    ClickText     Save            partial_match= false 
+    
+    #************Verify all fields*****************
+
+    #--- Confirm the account was saved
+    VerifyText         Account "${Acc_name}" was created.    timeout=20
+    VerifyText         ${Acc_name}
+    ClickText          Details
+
+    #--- Values Salesforce shows with thousands separators
+    ${Ann_rev_shown}=    Evaluate    '{:,}'.format(int(${Ann_rev}))
+    ${emp_shown}=        Evaluate    '{:,}'.format(int(${emp}))
+
+    #--- SLA Expiration Date (Salesforce shows it without leading zeros)
+    ${exp_date_shown}=    Convert Date    ${exp_date}    date_format=%m/%d/%Y    result_format=%-m/%-d/%Y
+
+    #--- Account information
+    VerifyField        Account Name                ${Acc_name}
+    VerifyField        Parent Account              Strikers
+    VerifyField        Account Number              ${Acc_num}
+    VerifyField        Account Site                ${Acc_site}
+    VerifyField        Type                        Prospect
+    VerifyField        Industry                    Insurance
+    VerifyField        Rating                      Cold
+    VerifyField        Ownership                   Private
+    VerifyField        Annual Revenue              ${Ann_rev_shown}    partial_match=True
+    VerifyField        Phone                       ${phone}            partial_match=True
+    VerifyField        Fax                         ${Fax}              partial_match=True
+    VerifyField        Website                     ${Web}              partial_match=True
+    VerifyField        Ticker Symbol               ${symbol}           partial_match=True
+    VerifyField        Employees                   ${emp_shown}
+    VerifyField        SIC Code                    ${sic_code}
+
+    #--- Billing address (Salesforce shows it as one combined field)
+    VerifyField        Billing Address             ${bill_street}      partial_match=True
+    VerifyField        Billing Address             ${bill_City}        partial_match=True
+    VerifyField        Billing Address             ${bill_zip}         partial_match=True
+    VerifyField        Billing Address             ${bill_country}     partial_match=True
+
+    #--- Additional information
+    VerifyField        Customer Priority           Low
+    VerifyField        SLA                         Platinum
+    VerifyField        Upsell Opportunity          No
+    VerifyField        Active                      Yes
+    VerifyField        SLA Expiration Date         ${exp_date}
+    VerifyField        SLA Serial Number           ${ser_num}
+    VerifyField        Number of Locations         ${num_loc}${EMPTY}
+
+    ${bal_shown}=      Evaluate    (lambda s: ','.join([s[max(0,i-2):i] for i in range(len(s)-3,0,-2)][::-1]+[s[-3:]]))(str(int('${bal}')))
+    VerifyField        Balance                     ${bal_shown}        partial_match=True
+    VerifyField        Account Currency            INR                 partial_match=True
+    VerifyField        Description                 ${description}       partial_match=True
+
+    Logout to SF
