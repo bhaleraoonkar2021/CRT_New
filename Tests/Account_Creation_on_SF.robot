@@ -19,5 +19,13 @@ Account creation
     [Documentation]    Verify account is created and all the fields are entered and lastly verify all fields.
     [tags]             OBTest001
     Appstate           Home
-    
-    Login to SF
+    LaunchApp          Sales
+    VerifyText         Sales
+    VerifyText         Accounts
+    ClickText          Accounts
+    ClickText          New
+    ClickText          Individual Account
+    ClickText          Next
+    VerifyText         New Account: Individual Account
+
+
