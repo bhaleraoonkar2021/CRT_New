@@ -1,18 +1,19 @@
 *** Settings ***
 Resource          ../resources/common.robot
 Library                QForce
-Library                DateTime
-Library                QWeb
-Library                FakerLibrary
-Library                String
 
 
 
-*** Test Cases ***
+*** Variables ***
+# IMPORTANT: Please read the readme.txt to understand needed variables and how to handle them!!
+${BROWSER}                edge
+
+
+*** Keywords ***
 Login to SF
-    Appstate      Home
-    LaunchApp     Sales
+ 
+    
 
-Logout to SF 
+Logout to SF
     VerifyText    ViewProfile
     ClickText     Log Out
