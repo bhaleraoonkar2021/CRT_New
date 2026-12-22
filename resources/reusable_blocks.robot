@@ -1,7 +1,9 @@
 *** Settings ***
 Resource                      ../resources/common.robot
-Suite Setup                   Setup Browser
-Suite Teardown                End suite
+
+Library      QForce
+Library      QWeb
+
 
 *** Test Cases ***
 Login to SF
