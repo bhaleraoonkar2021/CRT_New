@@ -8,7 +8,6 @@ Suite Teardown         End suite
 Account creation
     [Documentation]    Verify account is created and all the fields are entered and lastly verify all fields.
     [tags]             OBTest001
-
     Login to SF
     VerifyText         Sales
     ClickText          Leads
