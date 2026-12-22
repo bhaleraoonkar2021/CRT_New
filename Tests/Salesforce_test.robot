@@ -3,6 +3,7 @@
 
 *** Settings ***
 Resource                      ../resources/common.robot
+Resource                      ../resources/reusable_blocks.robot
 Suite Setup                   Setup Browser
 Suite Teardown                End suite
 
