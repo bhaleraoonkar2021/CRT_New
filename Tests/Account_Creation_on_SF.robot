@@ -9,6 +9,10 @@ Library                String
 Suite Setup            Setup Browser
 Suite Teardown         End suite
 
+*** Variables ***
+${username}
+${password}
+
 *** Test Cases ***
 Account creation
     [Documentation]    Verify account is created and all the fields are entered and lastly verify all fields.
