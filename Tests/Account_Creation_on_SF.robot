@@ -44,7 +44,7 @@ Account creation
 
     ${Ann_rev}=           Generate Random String      5                           9876543201
     TypeText              Annual Revenue              ${Ann_rev}
-    ${phone}=             FakerLibrary.Phone Number
+    ${phone}=             Generate Random String      10              9876543210
     TypeText              Phone                       ${phone}
     ${Fax}=               FakerLibrary.Hostname       2
     TypeText              Fax                         ${Fax}
