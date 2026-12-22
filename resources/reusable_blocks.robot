@@ -1,8 +1,11 @@
 *** Settings ***
 Resource          ../resources/common.robot
+Library                QForce
+Library                DateTime
+Library                QWeb
+Library                FakerLibrary
+Library                String
 
-Library           QForce
-Library           QWeb
 
 
 *** Test Cases ***
