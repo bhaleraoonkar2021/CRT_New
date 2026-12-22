@@ -153,5 +153,6 @@ Account creation
     VerifyField           Balance                     ${bal}
     VerifyField           Account Currency            INR                         partial_match=True
     VerifyField           Description                 ${description}              partial_match=True
-
-    Logout to SF
+#**********logout to SF
+    ClickText             View profile
+    ClickText             Log Out
