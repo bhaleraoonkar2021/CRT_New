@@ -10,6 +10,7 @@ Suite Setup            Setup Browser
 Suite Teardown         End suite
 
 *** Variables ***
+${login_url}
 ${username}
 ${password}
 
@@ -17,4 +18,6 @@ ${password}
 Account creation
     [Documentation]    Verify account is created and all the fields are entered and lastly verify all fields.
     [tags]             OBTest001
+    Appstate           Home
+    
     Login to SF
