@@ -95,7 +95,7 @@ Account creation
     ${ser_num}=        Generate Random String      9                     9876543210
     TypeText           SLA Serial Number           ${ser_num}
 
-    ${num_loc}=        FakerLibrary.Get Random Value
+    ${num_loc}=        FakerLibrary.Random Digit Above Two
     TypeText           Number of Locations         ${num_loc}
 
     #*************Description Information
