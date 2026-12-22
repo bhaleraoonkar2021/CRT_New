@@ -27,5 +27,8 @@ Account creation
     ClickText          Individual Account
     ClickText          Next
     VerifyText         New Account: Individual Account
+    
+    ${Acc_name}    Generate Random String     asdfghjkl
+    TypeText     Account Name        ${Acc_name} 
 
 
