@@ -44,7 +44,7 @@ Account creation
 
     ${Ann_rev}=        Generate Random String      5              9876543201
     TypeText           Annual Revenue              ${Ann_rev}
-    ${phone}=          Generate Random String      10             9876543210
+    ${phone}=          FakerLibrary.Phone Number
     TypeText           Phone                       ${phone}
     ${Fax}=            FakerLibrary.Hostname       2
     TypeText           Fax                         ${Fax}
@@ -65,3 +65,19 @@ Account creation
     TypeText           Balance                     ${bal}
 
     ClickCheckbox      Match Billing Address      On
+
+   #********************Address information**************************
+   ${bill_street}=       FakerLibrary.Street Name
+   TypeText         Billing Street            ${bill_street}
+
+   ${bill_City}=      FakerLibrary.City
+   TypeText       Billing City     ${bill_City}
+
+   ${bill_state}=    FakerLibrary.Locale
+   TypeText         Billing State/Province       ${bill_state}
+   
+   ${bill_zip}=     FakerLibrary.Postcode
+   TypeText          Billing Zip/Postal Code      ${bill_zip}
+ 
+   ${bill_country}    FakerLibrary.Country
+   TypeText        Billing Country          ${bill_country} 
