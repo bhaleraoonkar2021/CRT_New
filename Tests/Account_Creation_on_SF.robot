@@ -44,7 +44,7 @@ Account creation
 
     ${Ann_rev}=           Generate Random String      5                           9876543201
     TypeText              Annual Revenue              ${Ann_rev}
-    ${phone}=             Generate Random String      10              9876543210
+    ${phone}=             Generate Random String      10                          9876543210
     TypeText              Phone                       ${phone}
     ${Fax}=               FakerLibrary.Hostname       2
     TypeText              Fax                         ${Fax}
@@ -150,11 +150,11 @@ Account creation
     VerifyField           SLA Serial Number           ${ser_num}
     VerifyField           Number of Locations         ${num_loc}${EMPTY}
 
-    ${bal_shown}=         Evaluate              (lambda s: ','.join([s[max(0,i-2):i] for i in range(len(s)-3,0,-2)][::-1]+[s[-3:]]))(str(int('${bal}')))
-    VerifyField           Balance                     ${bal_shown}       partial_match=True
-    ${desc_text}=         Evaluate              str($description[0])[:20]
+    ${bal_shown}=         Evaluate                    (lambda s: ','.join([s[max(0,i-2):i] for i in range(len(s)-3,0,-2)][::-1]+[s[-3:]]))(str(int('${bal}')))
+    VerifyField           Balance                     ${bal_shown}                partial_match=True
+    ${desc_text}=         Evaluate                    str($description[0])[:20]
     VerifyField           Description                 ${desc_text}                partial_match=True
 
-#**********logout to SF**************************
+    #**********logout to SF**************************
     ClickText             View profile
     ClickText             Log Out
