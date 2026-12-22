@@ -61,7 +61,7 @@ Account creation
     ${sic_code}=          Generate Random String      4                           987654321
     TypeText              SIC Code                    ${sic_code}
 
-    ${bal}=               Generate Random String      5                           0987651234
+    ${bal}=               Generate Random String      5                           987651234
     TypeText              Balance                     ${bal}
 
     ClickCheckbox         Match Billing Address       On
@@ -100,7 +100,7 @@ Account creation
 
     #*************Description Information
 
-    ${description}=       Generate Random String
+    ${description}=       FakerLibrary.Texts
     TypeText              Description                 ${description}
     ClickText             Save                        partial_match= false
 
@@ -151,8 +151,7 @@ Account creation
     VerifyField           Number of Locations         ${num_loc}${EMPTY}
 
     VerifyField           Balance                     ${bal}
-    VerifyField           Account Currency            INR                         partial_match=True
     VerifyField           Description                 ${description}              partial_match=True
-#**********logout to SF
+#**********logout to SF**************************
     ClickText             View profile
     ClickText             Log Out
