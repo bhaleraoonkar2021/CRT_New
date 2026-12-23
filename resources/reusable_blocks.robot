@@ -15,12 +15,12 @@ Login to SF
     Appstate           Home
     VerifyText         Developer Edition
     LaunchApp          Sales
-    VerifyText        Sales
+    VerifyText         Sales
 
 
 
 
 Logout to SF
-    [Documentation]     Logout to the SF
-    ClickText         View Profile
+    [Documentation]    Logout to the SF
+    ClickText          View Profile
     ClickText          Log Out
