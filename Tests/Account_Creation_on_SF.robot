@@ -30,9 +30,7 @@ Account creation
 
     ${Acc_name}=          FakerLibrary.Name
     TypeText              Account Name                ${Acc_name}
-
     ComboBox              Parent Account              Strikers
-
     ${Acc_num}=           Generate Random String      10                          12345678098
     TypeText              Account Number              ${Acc_num}
     ${Acc_site}=          FakerLibrary.City
@@ -48,22 +46,16 @@ Account creation
     TypeText              Phone                       ${phone}
     ${Fax}=               FakerLibrary.Hostname       2
     TypeText              Fax                         ${Fax}
-
     ${Web}=               FakerLibrary.Url
     TypeText              Website                     ${Web}
-
     ${symbol}=            Generate Random String      3                           @$%^&*#
     TypeText              Ticker Symbol               ${symbol}
-
     ${emp}=               Generate Random String      4                           987654321
     TypeText              Employees                   ${emp}
-
     ${sic_code}=          Generate Random String      4                           987654321
     TypeText              SIC Code                    ${sic_code}
-
     ${bal}=               Generate Random String      5                           987651234
     TypeText              Balance                     ${bal}
-
     ClickCheckbox         Match Billing Address       On
 
     #********************Address information**************************
