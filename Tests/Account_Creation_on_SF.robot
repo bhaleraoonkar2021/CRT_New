@@ -132,6 +132,7 @@ Account creation
     VerifyField           Billing Address             ${bill_zip}                 partial_match=True
     VerifyField           Billing Address             ${bill_country}             partial_match=True
 
+    #  VerifyField          Billing Address         ${bill_street} ${bill_City} ${bill_zip} ${bill_country}
     #--- Additional information
     VerifyField           Customer Priority           Low
     VerifyField           SLA                         Platinum
