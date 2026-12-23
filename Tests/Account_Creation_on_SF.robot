@@ -18,7 +18,6 @@ ${password}               # SHOULD BE GIVEN IN CRT VARIABLES SECTION
 Account creation
     [Documentation]       Verify account is created and all the fields are entered and lastly verify all fields.
     [tags]                OBTest001
-    
     Login to SF            # custom library to login into Sales console
     VerifyText            Accounts
     ClickText             Accounts
