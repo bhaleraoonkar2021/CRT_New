@@ -18,7 +18,8 @@ ${password}               # SHOULD BE GIVEN IN CRT VARIABLES SECTION
 Account creation
     [Documentation]       Verify account is created and all the fields are entered and lastly verify all fields.
     [tags]                OBTest001
-    Login to SF
+    
+    Login to SF            # custom library to login into Sales console
     VerifyText            Accounts
     ClickText             Accounts
     ClickText             New
@@ -146,5 +147,4 @@ Account creation
     VerifyField           Description                 ${desc_text}                partial_match=True
 
     #**********logout to SF**************************
-    ClickText             View profile
-    ClickText             Log Out
+   Logout to SF       # custom library to logout from salesforce
