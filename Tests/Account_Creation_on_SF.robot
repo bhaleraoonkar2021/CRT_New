@@ -18,9 +18,7 @@ ${password}               # SHOULD BE GIVEN IN CRT VARIABLES SECTION
 Account creation
     [Documentation]       Verify account is created and all the fields are entered and lastly verify all fields.
     [tags]                OBTest001
-    Appstate              Home
-    LaunchApp             Sales
-    VerifyText            Sales
+    Login to SF
     VerifyText            Accounts
     ClickText             Accounts
     ClickText             New
