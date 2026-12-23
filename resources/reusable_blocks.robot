@@ -16,10 +16,11 @@ Login to SF
     VerifyText         Developer Edition
     LaunchApp          Sales
     VerifyText        Sales
-    
+
 
 
 
 Logout to SF
-    VerifyText         ViewProfile
+    [Documentation]     Logout to the SF
+    ClickText         View Profile
     ClickText          Log Out
