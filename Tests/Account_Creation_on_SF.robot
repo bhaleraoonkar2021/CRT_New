@@ -34,9 +34,9 @@ Account creation
     ${Acc_site}=          FakerLibrary.City
     TypeText              Account Site                ${Acc_site}
     PickList              Type                        Prospect
-    PickList              Industry                    Insurance
-    PickList              Rating                      Cold
-    PickList              Ownership                   Private
+    PickList              Industry                    ${Accounts.Industry}
+    PickList              Rating                      ${Accounts.Rating}
+    PickList              Ownership                   ${Accounts.Ownership}
 
     ${Ann_rev}=           Generate Random String      5                           9876543201
     TypeText              Annual Revenue              ${Ann_rev}
@@ -74,10 +74,10 @@ Account creation
 
 
     #*************Additional Information*********************
-    PickList              Customer Priority           Low
-    PickList              SLA                         Platinum
-    PickList              Upsell Opportunity          No
-    PickList              Active                      Yes
+    PickList              Customer Priority           ${Accounts.Customer Priority}
+    PickList              SLA                         ${Accounts.SLA}
+    PickList              Upsell Opportunity          ${Accounts.Upsell Opportunity}
+    PickList              Active                      ${Accounts.Active}
 
     ${exp_date}=          Get Current Date            increment=200 days          result_format=%m/%d/%Y
     TypeText              SLA Expiration Date         ${exp_date}
